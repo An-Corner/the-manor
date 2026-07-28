@@ -10,7 +10,7 @@ Mục lục:
   - [Quy ước bắt buộc — thay cho khoá nhánh](#quy-ước-bắt-buộc--thay-cho-khoá-nhánh)
 - [Phần 3 — Dành cho người sửa code](#phần-3--dành-cho-người-sửa-code)
 - [Phần 4 — Dành cho người duyệt](#phần-4--dành-cho-người-duyệt)
-- [Phần 5 — Thêm một web mới vào repo](#phần-5--thêm-một-web-mới-vào-repo)
+- [Phần 5 — Thêm một landing page mới](#phần-5--thêm-một-landing-page-mới)
 - [Phần 6 — Lỗi thường gặp](#phần-6--lỗi-thường-gặp)
 - [Phần 7 — Tra cứu nhanh](#phần-7--tra-cứu-nhanh)
 
@@ -290,18 +290,35 @@ Vào PR đã gộp, bấm nút **`Revert`** ở cuối trang. GitHub tự tạo 
 
 ---
 
-## Phần 5 — Thêm một web mới vào repo
+## Phần 5 — Thêm một landing page mới
 
-Ví dụ thêm landing Vinhomes:
+An Corner làm theo quy ước **mỗi dự án một repo riêng**, không gộp chung, để lịch sử thay đổi của từng landing tách bạch và dễ kiểm soát.
 
-1. Tạo nhánh mới: `them-landing-vinhomes`
-2. Trong thư mục repo, tạo thư mục `vinhomes-central-park/`
-3. Bỏ `index.html` và thư mục `images/` của trang đó vào
-4. **Kiểm tra dung lượng ảnh trước khi commit.** Chỉ đưa ảnh đã tối ưu, mỗi ảnh nên dưới 500KB. Ảnh gốc từ máy ảnh (5–10MB/tấm) thì để ngoài repo — nếu để chung thư mục, thêm dòng loại trừ vào `.gitignore`
-5. Mở `README.md`, thêm một dòng vào bảng danh sách dự án
-6. Commit, push, mở PR như bình thường
+Hiện có:
 
-**Quy tắc đặt tên thư mục:** không dấu, viết thường, nối bằng gạch ngang. `vinhomes-central-park` chứ không phải `Vinhomes Central Park`.
+| Dự án | Repo |
+|---|---|
+| The Manor | [`An-Corner/the-manor`](https://github.com/An-Corner/the-manor) |
+| Sunwah Pearl | [`An-Corner/sunwah`](https://github.com/An-Corner/sunwah) |
+| Vinhomes Central Park | chưa đưa lên |
+
+### Các bước tạo repo mới
+
+1. Trên GitHub, vào tổ chức `An-Corner` → **`New repository`**
+2. **Name:** không dấu, viết thường, nối bằng gạch ngang — `vinhomes-central-park`, không phải `Vinhomes Central Park`
+3. Tick **`Private`**, bấm **`Create repository`**
+4. Trên máy: mở GitHub Desktop → **`File`** → **`Add local repository`** → chọn thư mục dự án → **`Publish repository`**
+5. Dựng theo đúng cấu trúc các repo hiện có:
+   ```
+   ten-du-an/     index.html + images/ + feedback/ (nếu có ảnh đánh giá)
+   shared/        file dùng chung
+   README.md
+   .gitignore
+   ```
+6. **Kiểm tra dung lượng ảnh trước khi commit.** Chỉ đưa ảnh đã nén, mỗi ảnh nên dưới 500KB. Ảnh gốc từ máy ảnh (5–10MB/tấm) để ngoài repo bằng cách thêm dòng loại trừ vào `.gitignore`. Repo đúng thường chỉ 6–9MB
+7. **Mời lại người review** — quyền truy cập không tự chuyển từ repo cũ sang repo mới
+
+> Ba landing dùng chung một Apps Script và chung Google Sheet, phân biệt nhau bằng tham số `prop`. Sửa Apps Script ở repo nào cũng phải kiểm tra không làm hỏng hai landing kia.
 
 ---
 

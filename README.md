@@ -24,17 +24,19 @@ HUONG-DAN-GITHUB.md Hướng dẫn dùng GitHub từng bước
 .gitignore          Danh sách file không đẩy lên
 ```
 
-Mỗi landing page là **một thư mục riêng, độc lập**. Sửa trang này không ảnh hưởng trang kia.
+### Quy ước: mỗi dự án một repo riêng
 
-### Thêm một landing page mới
+An Corner chọn cách **mỗi landing page nằm ở một repo riêng**, không gộp chung, để lịch sử thay đổi của từng dự án tách bạch và dễ kiểm soát.
 
-1. Tạo thư mục mới ở ngoài cùng, đặt tên không dấu, viết thường, nối bằng gạch ngang: `vinhomes-central-park`, `sunwah-pearl`
-2. Bỏ `index.html` và thư mục `images/` của trang đó vào
-3. Thêm một dòng mô tả vào bảng bên dưới và vào phần Cấu trúc ở trên
+| Dự án | Repo |
+|---|---|
+| The Manor — 91 Nguyễn Hữu Cảnh, phường Thạnh Mỹ Tây | [`An-Corner/the-manor`](https://github.com/An-Corner/the-manor) (repo này) |
+| Sunwah Pearl | [`An-Corner/sunwah`](https://github.com/An-Corner/sunwah) |
+| Vinhomes Central Park | chưa đưa lên |
 
-| Thư mục | Dự án | Trạng thái |
-|---|---|---|
-| `the-manor/` | The Manor, 91 Nguyễn Hữu Cảnh, Bình Thạnh | Đang chạy |
+**Làm landing mới:** tạo repo mới trong tổ chức `An-Corner`, đặt tên không dấu viết thường nối gạch ngang (`vinhomes-central-park`). Dựng theo đúng cấu trúc repo này — thư mục con cho trang web, `shared/` cho file dùng chung, kèm `README.md` và `.gitignore`. Nhớ mời lại người review vì quyền không tự chuyển sang repo mới.
+
+> Ba landing The Manor, Sunwah Pearl và Vinhomes **dùng chung một Apps Script và chung Google Sheet**, phân biệt nhau bằng tham số `prop`. Sửa Apps Script ở repo nào cũng phải kiểm tra không làm hỏng hai landing kia.
 
 ---
 
