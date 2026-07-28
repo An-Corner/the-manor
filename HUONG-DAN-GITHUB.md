@@ -7,6 +7,7 @@ Mục lục:
 - [Phần 0 — Hiểu nhanh trong 2 phút](#phần-0--hiểu-nhanh-trong-2-phút)
 - [Phần 1 — Đẩy repo lên GitHub lần đầu](#phần-1--đẩy-repo-lên-github-lần-đầu-chỉ-làm-một-lần)
 - [Phần 2 — Mời người khác vào review](#phần-2--mời-người-khác-vào-review)
+  - [Quy ước bắt buộc — thay cho khoá nhánh](#quy-ước-bắt-buộc--thay-cho-khoá-nhánh)
 - [Phần 3 — Dành cho người sửa code](#phần-3--dành-cho-người-sửa-code)
 - [Phần 4 — Dành cho người duyệt](#phần-4--dành-cho-người-duyệt)
 - [Phần 5 — Thêm một web mới vào repo](#phần-5--thêm-một-web-mới-vào-repo)
@@ -101,18 +102,45 @@ Mở <https://github.com/An-Corner/the-manor>. Phải thấy:
 
 6. Người được mời sẽ nhận email, bấm **`Accept invitation`** là xong
 
-### Nên bật thêm: khoá nhánh main
+> **Nếu vào `Settings` mà thấy dòng "You don't have access to repository options"** — tài khoản đang thiếu quyền Admin trên repo. Vào <https://github.com/orgs/An-Corner/people>, tìm tên mình, xem cột **Role**. Nếu là `Member` thì cần một người đang là `Owner` nâng lên `Owner`.
 
-Việc này ngăn mọi người (kể cả vô tình) sửa thẳng lên bản đang chạy.
+### Vì sao repo này không khoá được nhánh main
 
-1. **`Settings`** → **`Branches`** → **`Add branch ruleset`**
-2. **Ruleset Name:** `Bao ve main`
-3. **Enforcement status:** chọn `Active`
-4. Mục **Target branches** → **`Add target`** → **`Include default branch`**
-5. Tick hai ô:
-   - ☑️ **`Require a pull request before merging`** — bắt buộc đi qua PR
-   - ☑️ **`Require approvals`**, để số **1** — phải có 1 người duyệt
-6. Bấm **`Create`**
+Trên GitHub, tính năng khoá nhánh (branch ruleset) **chỉ miễn phí với repo công khai**. Repo riêng tư của tổ chức muốn dùng thì tổ chức phải nâng lên gói GitHub Team có phí.
+
+Repo này để riêng tư và tổ chức đang dùng gói miễn phí, nên **không có gì chặn kỹ thuật** việc đẩy thẳng lên `main`. Thay vào đó, cả nhóm tuân theo quy ước ở phần dưới.
+
+---
+
+## Quy ước bắt buộc — thay cho khoá nhánh
+
+Vì GitHub không chặn giúp, ba quy ước sau là **thoả thuận giữa các thành viên**. Vi phạm không bị báo lỗi, nhưng hậu quả thì có thật.
+
+### 1. Không bao giờ commit khi đang đứng ở nhánh `main`
+
+Trước khi gõ chữ đầu tiên vào bất kỳ file nào, **nhìn lên ô `Current Branch` ở GitHub Desktop**. Nếu thấy chữ `main`, dừng lại và tạo nhánh mới ngay.
+
+Tự tập thói quen: mở GitHub Desktop → việc đầu tiên là nhìn tên nhánh, không phải mở file.
+
+### 2. Không tự gộp Pull Request của chính mình
+
+Người sửa mở PR, **chị Thanh là người bấm Merge**. Kể cả sửa nhỏ, kể cả chắc chắn đúng. Đây là chốt kiểm tra duy nhất còn lại.
+
+### 3. Mỗi người một thư mục web
+
+Anh sửa `the-manor/` thì chị không sửa cùng lúc, và ngược lại. Tránh được gần như toàn bộ xung đột code.
+
+### Lỡ đẩy thẳng lên main rồi thì làm sao
+
+Bình tĩnh, không mất gì cả — Git nhớ hết.
+
+1. Vào <https://github.com/An-Corner/the-manor/commits/main>
+2. Tìm commit vừa đẩy nhầm, bấm vào nó
+3. Góc trên bên phải bấm **`Revert`** (nếu không thấy nút này, bấm **`⋯`** để hiện thêm)
+4. GitHub tạo một PR hoàn tác — duyệt PR đó là `main` quay về như cũ
+5. Sau đó tạo nhánh riêng, làm lại cho đúng quy trình
+
+> Nếu sau này nhóm đông hơn hoặc thấy quy ước bị quên nhiều lần, lúc đó hãy tính tới việc nâng gói GitHub Team.
 
 ---
 
@@ -343,9 +371,12 @@ Bình thường nếu mở file trực tiếp bằng `file://` — trình duyệ
 
 | Không | Vì sao |
 |---|---|
-| Sửa thẳng lên nhánh `main` | Sai là khách thấy lỗi ngay lập tức |
+| Sửa thẳng lên nhánh `main` | Sai là khách thấy lỗi ngay lập tức. **GitHub không chặn giúp**, tự mình phải nhớ |
+| Tự bấm Merge PR của chính mình | Mất luôn chốt kiểm tra cuối cùng |
 | Bỏ qua bước `Pull origin` | Gây xung đột code, mất thời gian gỡ |
 | Commit ghi `update`, `fix`, `abc` | Vài tháng sau không ai biết lần đó sửa gì |
+
+> Mỗi lần mở Pull Request, GitHub sẽ tự hiện sẵn bản kê khai gồm checklist kiểm tra và ba mục nhắc quy ước. Cứ điền theo đó.
 
 ### Nếu dùng dòng lệnh thay vì GitHub Desktop
 
