@@ -1,0 +1,20 @@
+# ---- Ảnh gốc chưa xử lý (rất nặng, web không dùng tới) ----
+images/Studio/
+images/1PN/
+images/hình web/
+
+# ---- File nén, bản giao ----
+*.zip
+ziH6D5eP
+
+# ---- Ảnh chụp feedback nội bộ ----
+feedback/
+
+# ---- Bản lưu trước khi sửa (lịch sử đã nằm trong Git) ----
+index-BAN-CU-*.html
+
+# ---- Rác hệ điều hành ----
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
