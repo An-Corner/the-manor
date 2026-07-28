@@ -1,4 +1,8 @@
 # ---- Ảnh gốc chưa xử lý (rất nặng, web không dùng tới) ----
+# Áp dụng cho mọi thư mục web trong repo
+**/images/Studio/
+**/images/1PN/
+**/images/hình web/
 images/Studio/
 images/1PN/
 images/hình web/
@@ -9,9 +13,12 @@ ziH6D5eP
 
 # ---- Ảnh chụp feedback nội bộ ----
 feedback/
+**/feedback/
 
 # ---- Bản lưu trước khi sửa (lịch sử đã nằm trong Git) ----
 index-BAN-CU-*.html
+**/index-BAN-CU-*.html
+*.bak
 
 # ---- Rác hệ điều hành ----
 .DS_Store
