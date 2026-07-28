@@ -159,7 +159,7 @@ nav.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
 .hero-in{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:130px 20px 30px}
 .badge{border-radius:40px;padding:8px 18px 8px 9px;display:inline-flex;align-items:center;gap:11px;font-size:13px;color:var(--w90);font-weight:500}
 .badge b{background:#fff;color:#000;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:5px 11px;border-radius:30px}
-.hero h1{margin-top:26px;font-weight:800;font-size:clamp(40px,7vw,92px);line-height:.95;letter-spacing:-.04em;max-width:1050px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.hero h1{margin-top:26px;font-weight:800;font-size:clamp(40px,7vw,92px);line-height:1.06;letter-spacing:-.04em;max-width:1050px;text-shadow:0 2px 12px rgba(0,0,0,.6)}
 .hero h1 .l2{display:block;text-shadow:none}
 .hero h1 .bt-w{display:inline-block;margin-right:.22em;filter:blur(10px);opacity:0;transform:translateY(46px)}
 .hero h1 .bt-w.in{animation:btIn .7s cubic-bezier(.2,.7,.2,1) forwards}
@@ -219,7 +219,8 @@ section{padding:100px 0;position:relative}
 .s-kick{display:inline-flex;align-items:center;gap:9px;font-size:12px;letter-spacing:.5px;color:var(--w60);margin-bottom:18px;font-weight:500}
 .s-kick::before{content:'';width:6px;height:6px;border-radius:50%;background:#fff;flex:none}
 .s-kick .tag{font-size:11px;padding:3px 10px;border-radius:30px;border:1px solid rgba(255,255,255,.12);color:var(--w50)}
-.s-title{font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.04;letter-spacing:-.035em;max-width:780px}
+/* line-height 1.16: đủ chỗ cho dấu tiếng Việt chồng 2 tầng (ắ, ề, ổ, ữ) — để sát hơn là bị cụt dấu */
+.s-title{font-weight:800;font-size:clamp(30px,4.6vw,56px);line-height:1.16;letter-spacing:-.035em;max-width:780px}
 .s-title .rw{display:inline-block;opacity:0;transform:translateY(15px);transition:opacity .6s ease, transform .6s cubic-bezier(.2,.7,.2,1)}
 [data-reveal].in .rw{opacity:1;transform:none}
 .s-sub{color:var(--w60);margin-top:16px;max-width:600px;font-size:15px}
@@ -251,7 +252,7 @@ section{padding:100px 0;position:relative}
 /* ===== BẢNG GIÁ + WATERMARK ===== */
 #banggia{overflow:hidden}
 .wm{position:relative;text-align:center;margin-bottom:-10px;z-index:1;pointer-events:none}
-.wm .wm-in{font-size:clamp(3.2rem,10vw,8.5rem);font-weight:800;line-height:.98;letter-spacing:-.05em;display:flex;flex-direction:column;align-items:center;filter:url(#noiseWm)}
+.wm .wm-in{font-size:clamp(3.2rem,10vw,8.5rem);font-weight:800;line-height:1.1;letter-spacing:-.05em;display:flex;flex-direction:column;align-items:center;filter:url(#noiseWm)}
 .wm .l1{color:#fff}
 .wm .l2{background:linear-gradient(to right,#091020 0%,#0B2551 25%,#A4F4FD 65%,#00d2ff 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding:0.15em 0;margin:-0.15em 0}
 @media(max-width:1024px){.wm .wm-in{filter:none}.wm .l2{background:none;-webkit-text-fill-color:var(--cyan);color:var(--cyan)}}
@@ -456,7 +457,7 @@ form button{width:100%;margin-top:8px;justify-content:center}
 /* CTA cuối + footer */
 .final-cta .box{border-radius:1.75rem;padding:70px 32px;text-align:center;position:relative;overflow:hidden}
 .final-cta .box::after{content:'';position:absolute;inset:0;background:radial-gradient(600px circle at 50% 0%,rgba(164,244,253,.14),transparent 70%);pointer-events:none}
-.final-cta h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.02;letter-spacing:-.035em;max-width:720px;margin:0 auto;position:relative;z-index:2}
+.final-cta h2{font-weight:800;font-size:clamp(30px,4.6vw,58px);line-height:1.16;letter-spacing:-.035em;max-width:720px;margin:0 auto;position:relative;z-index:2}
 .final-cta p{color:var(--w60);margin:18px auto 32px;max-width:520px;position:relative;z-index:2}
 .final-cta .btn{position:relative;z-index:2}
 footer{padding:60px 0 46px;color:var(--w60);font-size:14px;border-top:1px solid rgba(255,255,255,.08)}
@@ -1249,7 +1250,7 @@ section{scroll-margin-top:90px}
 <section id="lienhe">
   <div class="wrap">
     <div class="s-kick" data-reveal data-i18n="ctKick">Liên hệ <span class="tag">An Corner</span></div>
-    <h2 class="s-title" data-reveal data-i18n="ctTitle">Bạn dùng app nào,<br>mình nhắn app đó</h2>
+    <h2 class="s-title" data-reveal data-i18n="ctTitle">Bạn dùng app nào,<br>An Corner nhắn app đó</h2>
     <p class="ct-sub" data-reveal data-i18n="ctSub">Đội ngũ An Corner hỗ trợ tiếng Việt và tiếng Anh, phản hồi nhanh trong giờ làm việc. Bấm vào kênh bạn đang dùng để nhắn ngay.</p>
 
     <div class="ct-grid" id="ctGrid" data-reveal>
@@ -1573,7 +1574,7 @@ const I18N_EN = {
   svcCta1: "Book via Zalo",
   svcCta2: "Call hotline",
   ctKick: `Contact <span class="tag">An Corner</span>`,
-  ctTitle: `Whichever app you use,<br>we're on it`,
+  ctTitle: `Whichever app you use,<br>An Corner is on it`,
   ctSub: "Our team replies during business hours in both Vietnamese and English. Just tap the channel you already use.",
   ctZalo: "Fastest reply",
   ctHotline: "Hotline",

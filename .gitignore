@@ -11,9 +11,10 @@ images/hình web/
 *.zip
 ziH6D5eP
 
-# ---- Ảnh chụp feedback nội bộ ----
-feedback/
-**/feedback/
+# ---- Ảnh chụp trao đổi nội bộ (thư mục làm việc ở ngoài cùng) ----
+# LƯU Ý: KHÔNG loại trừ the-manor/feedback/ — đó là 16 ảnh đánh giá Agoda/Airbnb
+# hiển thị thật trên trang (section "Đánh giá"), thiếu là trang vỡ.
+/feedback/
 
 # ---- Bản lưu trước khi sửa (lịch sử đã nằm trong Git) ----
 index-BAN-CU-*.html
