@@ -1428,10 +1428,14 @@ const CONFIG = {
     whatsapp: "84383480106",   // ✅ đang dùng số hotline
     viber:    "84383480106",   // ✅ đang dùng số hotline
     telegram: "",              // ⬅️ CHỊ ĐIỀN username Telegram
-    line:     "",              // ⬅️ CHỊ ĐIỀN LINE ID
-    wechat:   "",              // ⬅️ CHỊ ĐIỀN WeChat ID
-    kakao:    ""               // ⬅️ CHỊ ĐIỀN KakaoTalk ID
+    // 3 app dưới đây KHÔNG tạo được link mở app từ số điện thoại, nên thẻ sẽ hiện
+    // số/ID và bấm vào là COPY vào bộ nhớ tạm để khách dán vào ô tìm kiếm trong app.
+    wechat:   "ancorner2017",  // ID WeChat
+    line:     "038 348 0106",  // số để tìm trên LINE (số phụ: 086 299 5454)
+    kakao:    "038 348 0106"   // số để tìm trên KakaoTalk (số phụ: 086 299 5454)
   },
+  // Các app chỉ tìm được bằng số/ID — bấm vào thẻ sẽ copy chứ không mở link
+  CHAT_COPY: ["wechat", "line", "kakao"],
   // 4. Sheet CHECK PHÒNG TRỐNG (tab "The Manor") — dùng khi Apps Script lỗi
   AVAIL_SHEET_ID: "1p67eA4NGs389n-fuqHOmULhE5sfgRtFAulCHR8xcfGE",
   AVAIL_SHEET_TAB: "The Manor",
@@ -1769,10 +1773,34 @@ document.querySelectorAll('.js-more-areas').forEach(a => {
     whatsapp: v => 'https://wa.me/' + v.replace(/\D/g, ''),
     viber:    v => 'viber://chat?number=%2B' + v.replace(/\D/g, ''),
     telegram: v => 'https://t.me/' + v,
-    line:     v => 'https://line.me/R/ti/p/@' + v,
-    wechat:   v => 'weixin://dl/chat?' + v,
-    kakao:    v => 'https://open.kakao.com/o/' + v
+    line:     v => v, wechat: v => v, kakao: v => v   // 3 app này chỉ copy, xem CHAT_COPY
   };
+  const copyList = CONFIG.CHAT_COPY || [];
+  const copyMsg = { vi: 'Đã copy — mở app rồi dán vào ô tìm kiếm',
+                    en: 'Copied — open the app and paste it in search' };
+  function showToast(text){
+    let t = document.getElementById('chatToast');
+    if(!t){
+      t = document.createElement('div'); t.id = 'chatToast';
+      t.style.cssText = 'position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(12px);' +
+        'z-index:500;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:600;' +
+        'background:#1d1c19;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;' +
+        'transition:opacity .3s,transform .3s;pointer-events:none;max-width:88vw;text-align:center';
+      document.body.appendChild(t);
+    }
+    t.textContent = text;
+    requestAnimationFrame(() => { t.style.opacity = '1'; t.style.transform = 'translateX(-50%) translateY(0)'; });
+    clearTimeout(t._h);
+    t._h = setTimeout(() => { t.style.opacity = '0'; t.style.transform = 'translateX(-50%) translateY(12px)'; }, 2600);
+  }
+  function copyText(v){
+    if(navigator.clipboard && navigator.clipboard.writeText) return navigator.clipboard.writeText(v);
+    const ta = document.createElement('textarea');
+    ta.value = v; ta.style.cssText = 'position:fixed;opacity:0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e){}
+    ta.remove(); return Promise.resolve();
+  }
   const phoneLike = { whatsapp:1, viber:1 };
   const soon = { vi: 'Đang cập nhật', en: 'Coming soon' };
   window._chatNotes = [];   // để đổi chữ khi chuyển ngôn ngữ
@@ -1782,10 +1810,20 @@ document.querySelectorAll('.js-more-areas').forEach(a => {
     document.querySelectorAll('.ca-' + k).forEach(el => {
       el.hidden = false;
       const note = el.querySelector('.ca-note');
-      if(val){
+      if(val && copyList.indexOf(k) > -1){
+        // Chỉ copy, không mở link — số/ID này không tạo được liên kết mở app
+        el.href = '#'; el.removeAttribute('target'); el.removeAttribute('rel');
+        el.classList.remove('pending');
+        el.setAttribute('role', 'button');
+        if(note) note.textContent = val;
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          copyText(val).then(() => showToast(copyMsg[typeof LANG !== 'undefined' && LANG === 'en' ? 'en' : 'vi']));
+        });
+      }else if(val){
         el.href = links[k](val);
         el.classList.remove('pending');
-        if(k === 'wechat' || k === 'viber') el.removeAttribute('target');
+        if(k === 'viber') el.removeAttribute('target');
         if(note) note.textContent = phoneLike[k] ? CONFIG.PHONE_DISPLAY : (k === 'telegram' ? '@' + val : val);
       }else{
         el.href = CONFIG.ZALO;              // chưa có ID → không để link chết
